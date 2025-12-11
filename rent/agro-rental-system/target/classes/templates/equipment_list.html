@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Equipment List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h2>All Equipment</h2>
+        <nav>
+            <a th:href="@{/dashboard}">Dashboard</a>
+            <a th:href="@{/equipment/add}">Add Equipment</a>
+            <form th:action="@{/logout}" method="post" style="display:inline; margin:0; padding:0;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" style="background:none;border:none;color:inherit;padding:0;cursor:pointer;">Logout</button>
+            </form>
+        </nav>
+        <div th:each="equipment : ${equipmentList}">
+            <div class="equipment-card">
+                <div th:if="${equipment.imageUrl}">
+                    <img th:src="${equipment.imageUrl}" alt="Equipment Image" style="max-width: 200px; height: auto; margin-bottom: 0.5rem;">
+                </div>
+                <h4 th:text="${equipment.name}"></h4>
+                <p th:text="${equipment.type}"></p>
+                <p>Rent Price: <span th:text="${@currencyFormatter.format(equipment.rentPrice, #locale)}"></span>/day</p>
+                <p th:if="${equipment.available}">Available</p>
+                <p th:if="${!equipment.available}">Not Available</p>
+                <a th:href="@{'/equipment/' + ${equipment.id}}">View Details</a>
+                <!-- Show Book Now only if current user is not the owner (user may be null) -->
+                <a th:if="${equipment.available} and (user == null or equipment.owner == null or equipment.owner.id != user.id)" th:href="@{'/bookings/create/' + ${equipment.id}}" class="btn btn-primary" style="margin-left:1rem;">
+                    <i class="fas fa-calendar-plus"></i> Book Now
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

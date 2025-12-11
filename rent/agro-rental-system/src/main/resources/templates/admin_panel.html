@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroRent - Admin Panel</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> AgroRent - Admin Panel
+            </a>
+            <ul class="navbar-nav">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/admin/bookings}"><i class="fas fa-cogs"></i> Admin Panel</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline; margin:0; padding:0;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" style="background:none;border:none;color:inherit;padding:0;cursor:pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1 style="border-bottom: 3px solid #dc3545; padding-bottom: 0.5rem;">
+                <i class="fas fa-cogs"></i> Admin Panel
+            </h1>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="card" style="background: linear-gradient(135deg, #dc3545, #6f42c1); color: white;">
+                    <h3><i class="fas fa-calendar-alt"></i> All Bookings</h3>
+                    <p>Manage all equipment bookings</p>
+                    <div style="margin-top: 1rem;">
+                        <span th:text="${#lists.size(allBookings)}" style="font-size: 2rem; font-weight: bold;"></span>
+                        <span>Total Bookings</span>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, #28a745, #20c997); color: white;">
+                    <h3><i class="fas fa-tools"></i> All Equipment</h3>
+                    <p>View all equipment listings</p>
+                    <div style="margin-top: 1rem;">
+                        <span th:text="${#lists.size(allEquipment)}" style="font-size: 2rem; font-weight: bold;"></span>
+                        <span>Total Equipment</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="border-bottom: 3px solid #667eea; padding-bottom: 0.5rem;">
+                <i class="fas fa-calendar-check"></i> All Bookings
+            </h2>
+
+            <div th:if="${#lists.isEmpty(allBookings)}" style="text-align: center; padding: 3rem; color: #666;">
+                <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Bookings Found</h3>
+                <p>No bookings have been made yet.</p>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(allBookings)}" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">ID</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Equipment</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">User</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Start Date</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">End Date</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Status</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Total Amount</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="booking : ${allBookings}" style="border-bottom: 1px solid #dee2e6;">
+                            <td th:text="${booking.id}" style="padding: 1rem;"></td>
+                            <td th:text="${booking.equipment.name}" style="padding: 1rem;"></td>
+                            <td th:text="${booking.user.name}" style="padding: 1rem;"></td>
+                            <td th:text="${#temporals.format(booking.startDate, 'yyyy-MM-dd')}" style="padding: 1rem;"></td>
+                            <td th:text="${#temporals.format(booking.endDate, 'yyyy-MM-dd')}" style="padding: 1rem;"></td>
+                            <td style="padding: 1rem;">
+                                <span th:if="${booking.status.name() == 'PENDING'}" class="badge" style="background: #ffc107; color: white;">Pending</span>
+                                <span th:if="${booking.status.name() == 'CONFIRMED'}" class="badge" style="background: #28a745; color: white;">Confirmed</span>
+                                <span th:if="${booking.status.name() == 'CANCELLED'}" class="badge" style="background: #dc3545; color: white;">Cancelled</span>
+                            </td>
+                                <td th:text="${@currencyFormatter.format(booking.totalAmount, #locale)}" style="padding: 1rem;"></td>
+                            <td style="padding: 1rem;">
+                                <form th:action="@{'/bookings/update/' + ${booking.id}}" method="post" style="display: inline;">
+                                    <select name="status" style="padding: 0.25rem; margin-right: 0.5rem;">
+                                        <option value="PENDING" th:selected="${booking.status.name() == 'PENDING'}">Pending</option>
+                                        <option value="CONFIRMED" th:selected="${booking.status.name() == 'CONFIRMED'}">Confirm</option>
+                                        <option value="CANCELLED" th:selected="${booking.status.name() == 'CANCELLED'}">Cancel</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 style="border-bottom: 3px solid #667eea; padding-bottom: 0.5rem; margin-top: 3rem;">
+                <i class="fas fa-tools"></i> All Equipment
+            </h2>
+
+            <div th:if="${#lists.isEmpty(allEquipment)}" style="text-align: center; padding: 3rem; color: #666;">
+                <i class="fas fa-inbox" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Equipment Found</h3>
+                <p>No equipment has been listed yet.</p>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(allEquipment)}" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                    <thead>
+                        <tr style="background: #f8f9fa;">
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">ID</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Name</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Type</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Owner</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Rent Price</th>
+                            <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Available</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="equipment : ${allEquipment}" style="border-bottom: 1px solid #dee2e6;">
+                            <td th:text="${equipment.id}" style="padding: 1rem;"></td>
+                            <td th:text="${equipment.name}" style="padding: 1rem;"></td>
+                            <td th:text="${equipment.type}" style="padding: 1rem;"></td>
+                            <td th:text="${equipment.owner.name}" style="padding: 1rem;"></td>
+                            <td th:text="${@currencyFormatter.format(equipment.rentPrice, #locale)}" style="padding: 1rem;"></td>
+                            <td style="padding: 1rem;">
+                                <span th:if="${equipment.available}" class="badge" style="background: #28a745; color: white;">Available</span>
+                                <span th:if="${!equipment.available}" class="badge" style="background: #dc3545; color: white;">Unavailable</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

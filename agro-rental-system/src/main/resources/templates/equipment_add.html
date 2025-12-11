@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Equipment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+<body class="page-background">
+    <div class="container">
+        <div class="page-title">
+            <h1>Add New Equipment</h1>
+            <div>
+                <a th:href="@{/dashboard}" class="muted">Dashboard</a>
+                <span> &middot; </span>
+                <a th:href="@{/equipment/list}" class="muted">View Equipment</a>
+                <form th:action="@{/logout}" method="post" style="display:inline; margin-left:12px;">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn btn-ghost" style="font-weight:700;">Logout</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <form th:action="@{/equipment/add}" method="post" th:object="${equipment}">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" th:field="*{name}" required class="form-control" placeholder="e.g. Rotavator">
+                </div>
+
+                <div class="form-group">
+                    <label for="type" class="form-label">Type</label>
+                    <input type="text" id="type" th:field="*{type}" required class="form-control" placeholder="e.g. Harvester">
+                </div>
+
+                <div class="form-group" style="display:flex;gap:12px;align-items:center;">
+                    <div style="flex:1;">
+                        <label for="rentPrice" class="form-label">Rent Price per Day</label>
+                        <input type="number" id="rentPrice" th:field="*{rentPrice}" step="0.01" required class="form-control" placeholder="1200.00">
+                    </div>
+                    <div style="width:140px;display:flex;flex-direction:column;align-items:flex-start;">
+                        <label for="available" class="form-label">Available</label>
+                        <input type="checkbox" id="available" th:field="*{available}" style="transform:scale(1.15);margin-top:6px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="imageUrl" class="form-label">Image URL</label>
+                    <input type="url" id="imageUrl" th:field="*{imageUrl}" class="form-control" placeholder="https://example.com/image.jpg" th:oninput="|previewImage(this.value)|">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preview</label>
+                    <div style="border-radius:8px;overflow:hidden;border:1px solid rgba(15,23,36,0.04);width:220px;height:140px;display:flex;align-items:center;justify-content:center;background:#f8fafc;">
+                        <img id="imagePreview" src="" alt="Preview" style="max-width:100%;max-height:100%;display:none;object-fit:cover;">
+                        <span id="imagePlaceholder" class="muted">No image</span>
+                    </div>
+                </div>
+
+                <div style="margin-top:8px;display:flex;gap:12px;align-items:center;">
+                    <button type="submit" class="btn btn-primary btn-full">Add Equipment</button>
+                </div>
+
+                <p th:if="${error}" th:text="${error}" class="alert alert-error mt-2"></p>
+                <p th:if="${success}" th:text="${success}" class="alert alert-success mt-2"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function previewImage(url){
+            var img = document.getElementById('imagePreview');
+            var ph = document.getElementById('imagePlaceholder');
+            if(!url){ img.style.display='none'; ph.style.display='inline'; img.src=''; return }
+            img.onload = function(){ img.style.display='block'; ph.style.display='none'; };
+            img.onerror = function(){ img.style.display='none'; ph.style.display='inline'; };
+            img.src = url;
+        }
+        // initialize preview if model has imageUrl
+        (function(){
+            var initial = /*[[${equipment.imageUrl}]]*/ '';
+            // Thymeleaf will replace the above expression when rendered; fallback empty
+            if(initial && initial !== 'null') previewImage(initial);
+        })();
+    </script>
+</body>
+</html>

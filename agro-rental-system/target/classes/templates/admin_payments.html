@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View Payments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="page-background">
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> AgroRent
+            </a>
+            <ul class="navbar-nav">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/admin/bookings}"><i class="fas fa-calendar-check"></i> Admin Panel</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline; margin:0; padding:0;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" style="background:none;border:none;color:inherit;padding:0;cursor:pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1 style="border-bottom: 3px solid #28a745; padding-bottom: 0.5rem;">
+                <i class="fas fa-dollar-sign"></i> All Payments
+            </h1>
+
+            <div th:if="${#lists.isEmpty(allPayments)}" style="text-align: center; padding: 3rem; color: #666;">
+                <i class="fas fa-dollar-sign" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Payments Found</h3>
+                <p>No payment transactions have been recorded yet.</p>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(allPayments)}" style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Booking ID</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="payment : ${allPayments}">
+                            <td th:text="${payment.id}"></td>
+                            <td th:text="${payment.booking.id}"></td>
+                            <td><span th:text="${@currencyFormatter.format(payment.amount, #locale)}"></span></td>
+                            <td>
+                                <span th:if="${payment.status == T(com.agro.model.Payment$Status).COMPLETED}" class="badge" style="background: #28a745; color: white;">Completed</span>
+                                <span th:if="${payment.status == T(com.agro.model.Payment$Status).PENDING}" class="badge" style="background: #ffc107; color: white;">Pending</span>
+                                <span th:if="${payment.status == T(com.agro.model.Payment$Status).FAILED}" class="badge" style="background: #dc3545; color: white;">Failed</span>
+                            </td>
+                            <td th:text="${#temporals.format(payment.paymentDate, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td>
+                                <a th:href="@{'/bookings/' + ${payment.booking.id}}" class="btn btn-secondary btn-sm" style="text-decoration:none; padding:0.25rem 0.5rem;">
+                                    <i class="fas fa-eye"></i> View Booking
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

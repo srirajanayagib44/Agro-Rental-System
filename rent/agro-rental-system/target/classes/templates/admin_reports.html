@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Reports</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> AgroRent
+            </a>
+            <ul class="navbar-nav">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/admin/bookings}"><i class="fas fa-calendar-check"></i> Admin Panel</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline; margin:0; padding:0;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" style="background:none;border:none;color:inherit;padding:0;cursor:pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1 style="border-bottom: 3px solid #ffc107; padding-bottom: 0.5rem;">
+                <i class="fas fa-chart-bar"></i> System Reports
+            </h1>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="card" style="text-align: center; background: linear-gradient(135deg, #28a745, #20c997); color: white;">
+                    <h3><i class="fas fa-users"></i> Total Users</h3>
+                    <div style="font-size: 2rem; font-weight: bold; margin-top: 1rem;">
+                        <span th:text="${totalUsers}"></span>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center; background: linear-gradient(135deg, #ffc107, #fd7e14); color: white;">
+                    <h3><i class="fas fa-tools"></i> Total Equipment</h3>
+                    <div style="font-size: 2rem; font-weight: bold; margin-top: 1rem;">
+                        <span th:text="${totalEquipment}"></span>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center; background: linear-gradient(135deg, #6f42c1, #e83e8c); color: white;">
+                    <h3><i class="fas fa-calendar-alt"></i> Total Bookings</h3>
+                    <div style="font-size: 2rem; font-weight: bold; margin-top: 1rem;">
+                        <span th:text="${totalBookings}"></span>
+                    </div>
+                </div>
+
+                <div class="card" style="text-align: center; background: linear-gradient(135deg, #dc3545, #6f42c1); color: white;">
+                    <h3><i class="fas fa-dollar-sign"></i> Total Revenue</h3>
+                    <div style="font-size: 2rem; font-weight: bold; margin-top: 1rem;">
+                        <span th:text="${@currencyFormatter.format(totalRevenue, #locale)}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="border-bottom: 2px solid #ffc107; padding-bottom: 0.5rem; margin-top: 2rem;">
+                <i class="fas fa-chart-line"></i> Recent Activity
+            </h2>
+            <div th:if="${#lists.isEmpty(recentActivities)}">
+                <p style="color: #666;">No recent activity found.</p>
+            </div>
+            <ul th:if="${!#lists.isEmpty(recentActivities)}" style="list-style: none; padding: 0; margin-top: 1rem;">
+                <li th:each="act : ${recentActivities}" style="padding: 0.75rem 0; border-bottom: 1px solid #eee; color: #333;">
+                    <i class="fas fa-circle" style="font-size: 0.6rem; color: #ffc107; margin-right: 0.5rem;"></i>
+                    <span th:text="${act}"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

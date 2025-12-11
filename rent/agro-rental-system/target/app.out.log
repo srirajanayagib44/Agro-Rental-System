@@ -1,0 +1,38 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2025-10-30T10:52:55.323+05:30  INFO 24452 --- [           main] com.agro.AgroRentalSystemApplication     : Starting AgroRentalSystemApplication v0.0.1-SNAPSHOT using Java 24.0.1 with PID 24452 (C:\Users\srira\Desktop\rent\agro-rental-system\target\agro-rental-system-0.0.1-SNAPSHOT.jar started by srira in C:\Users\srira\Desktop\rent\agro-rental-system)
+2025-10-30T10:52:55.326+05:30  INFO 24452 --- [           main] com.agro.AgroRentalSystemApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-10-30T10:52:56.233+05:30  INFO 24452 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-30T10:52:56.303+05:30  INFO 24452 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 60 ms. Found 6 JPA repository interfaces.
+2025-10-30T10:52:57.021+05:30  INFO 24452 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-30T10:52:57.035+05:30  INFO 24452 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-30T10:52:57.036+05:30  INFO 24452 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2025-10-30T10:52:57.077+05:30  INFO 24452 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-30T10:52:57.079+05:30  INFO 24452 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1670 ms
+2025-10-30T10:52:57.272+05:30  INFO 24452 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-30T10:52:57.332+05:30  INFO 24452 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.3.1.Final
+2025-10-30T10:52:57.372+05:30  INFO 24452 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-30T10:52:57.667+05:30  INFO 24452 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-30T10:52:57.706+05:30  INFO 24452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-30T10:52:58.032+05:30  INFO 24452 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3a16984c
+2025-10-30T10:52:58.038+05:30  INFO 24452 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-30T10:52:59.161+05:30  INFO 24452 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-30T10:52:59.255+05:30  INFO 24452 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-30T10:52:59.690+05:30  INFO 24452 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-30T10:53:00.181+05:30  WARN 24452 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-30T10:53:00.570+05:30  INFO 24452 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@4e0a5606, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@361a1e86, org.springframework.security.web.context.SecurityContextHolderFilter@b257072, org.springframework.security.web.header.HeaderWriterFilter@4af8ff3, org.springframework.web.filter.CorsFilter@295e989, org.springframework.security.web.csrf.CsrfFilter@198d55de, org.springframework.security.web.authentication.logout.LogoutFilter@46a5aff, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@4f6f7a86, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@1b513ce8, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@17596317, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@504216ff, org.springframework.security.web.access.ExceptionTranslationFilter@3edb09b9, org.springframework.security.web.access.intercept.AuthorizationFilter@63236968]
+2025-10-30T10:53:00.862+05:30  INFO 24452 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2025-10-30T10:53:00.877+05:30  INFO 24452 --- [           main] com.agro.AgroRentalSystemApplication     : Started AgroRentalSystemApplication in 5.983 seconds (process running for 6.485)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?

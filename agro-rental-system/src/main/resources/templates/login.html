@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroRent - Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="page-background">
+    <div class="container" style="max-width: 500px; text-align: center;">
+        <div class="card">
+            <div style="margin-bottom: 2rem;">
+                <i class="fas fa-tractor" style="font-size: 4rem; color: #667eea; margin-bottom: 1rem;"></i>
+                <h1 style="margin: 0;">AgroRent</h1>
+                <p style="color: #666; margin: 0.5rem 0;">Welcome back! Please sign in to your account.</p>
+            </div>
+
+            <div th:if="${param.error}" class="alert alert-error">
+                <i class="fas fa-exclamation-triangle"></i> Invalid email or password.
+            </div>
+
+            <div th:if="${param.logout}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> You have been logged out successfully.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="fade-in">
+                <div class="form-group">
+                    <label for="username" class="form-label">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="username" name="username" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+
+            <div style="border-top: 1px solid #e1e8ed; padding-top: 1.5rem;">
+                <p style="color: #666; margin: 0;">
+                    Don't have an account?
+                    <a th:href="@{/register}" style="color: #667eea; font-weight: 600; text-decoration: none;">
+                        Create one here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

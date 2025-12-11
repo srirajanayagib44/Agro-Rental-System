@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroRent - Error</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="page-background">
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> AgroRent
+            </a>
+            <ul class="navbar-nav">
+                <li><a th:href="@{/login}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card" style="text-align: center; padding: 3rem;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: #dc3545; margin-bottom: 1rem;"></i>
+            <h1 style="color: #dc3545;">Oops! Something went wrong</h1>
+            <p style="font-size: 1.2rem; color: #666; margin: 1rem 0;">
+                <span th:text="${error}" th:if="${error != null and !error.isEmpty()}">Error details: [[${error}]]</span>
+                <span th:if="${error == null or error.isEmpty()}">An unexpected error occurred. Please try again later.</span>
+            </p>
+            <div style="margin-top: 2rem;">
+                <a th:href="@{/login}" class="btn btn-primary">
+                    <i class="fas fa-home"></i> Go to Login
+                </a>
+                <a th:href="@{/dashboard}" class="btn btn-secondary" style="margin-left: 1rem;">
+                    <i class="fas fa-tachometer-alt"></i> Try Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

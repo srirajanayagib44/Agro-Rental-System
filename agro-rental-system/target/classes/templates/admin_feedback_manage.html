@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Feedback</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="page-background">
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tractor"></i> AgroRent
+            </a>
+            <ul class="navbar-nav">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/admin/bookings}"><i class="fas fa-calendar-check"></i> Admin Panel</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" style="display:inline; margin:0; padding:0;">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <button type="submit" style="background:none;border:none;color:inherit;padding:0;cursor:pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1 style="border-bottom: 3px solid #6f42c1; padding-bottom: 0.5rem;">
+                <i class="fas fa-comments"></i> Manage Feedback
+            </h1>
+
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+            </div>
+            <div th:if="${error}" class="alert alert-error">
+                <i class="fas fa-exclamation-triangle"></i> <span th:text="${error}"></span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(allFeedback)}" style="text-align: center; padding: 3rem; color: #666;">
+                <i class="fas fa-comments" style="font-size: 4rem; margin-bottom: 1rem; color: #ddd;"></i>
+                <h3>No Feedback Found</h3>
+                <p>No user feedback has been submitted yet.</p>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(allFeedback)}" style="overflow-x: auto;">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Equipment</th>
+                            <th>Comment</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="feedback : ${allFeedback}">
+                            <td th:text="${feedback.id}"></td>
+                            <td th:text="${feedback.user.name}"></td>
+                            <td th:text="${feedback.equipment.name}"></td>
+                            <td th:text="${feedback.comment}"></td>
+                            <td th:text="${feedback.rating} + '/5'"></td>
+                            <td>
+                                <form th:action="@{'/admin/feedback/' + ${feedback.id} + '/delete'}" method="post" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this feedback?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

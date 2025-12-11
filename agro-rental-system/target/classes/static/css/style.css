@@ -1,0 +1,164 @@
+/* ==================================================
+   Updated professional stylesheet for AgroRental
+   Clean, robust stylesheet for AgroRental
+   - Improved contrast and accessibility
+   - Explicit utility classes to avoid accidental full-width buttons
+   - Simpler dark-mode handling
+   - Mobile-first, responsive
+   ================================================== */
+
+:root{
+  --bg-900: #0f1724;
+  --bg-800: #111827;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --accent-600: #4f46e5;
+  --accent-500: #6366f1;
+  --accent-400: #818cf8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --glass: rgba(255,255,255,0.85);
+  --radius-lg: 14px;
+  --radius-md: 10px;
+  --shadow-md: 0 12px 30px rgba(16,24,40,0.12);
+  --max-width: 1200px;
+}
+
+/* Reset and sensible defaults */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color:var(--bg-900);
+  background: linear-gradient(180deg,#eef2ff 0%, #f8fafc 100%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  font-size:16px;
+}
+
+/* Page background wrapper - safe, non-destructive */
+.page-background{
+  min-height:100vh;
+  background-image: linear-gradient(180deg, rgba(99,102,241,0.04) 0%, rgba(79,70,229,0.02) 100%);
+  background-color: #fbfdff; /* graceful fallback */
+}
+
+/* layout container */
+.container{
+  max-width:var(--max-width);
+  margin:2rem auto;
+  padding:1.25rem;
+}
+
+/* NAVBAR */
+.navbar{
+  background:var(--glass);
+  backdrop-filter: blur(6px);
+  border-radius:12px;
+  padding:0.6rem 1rem;
+  margin:1rem auto 0;
+  box-shadow:var(--shadow-md);
+}
+.navbar .container{display:flex;align-items:center;gap:1rem}
+.navbar-brand{font-weight:700;color:var(--accent-600);font-size:1.125rem;text-decoration:none}
+.navbar-nav{margin-left:auto;display:flex;gap:0.75rem;align-items:center;list-style:none}
+.navbar-nav a{color:var(--muted);text-decoration:none;padding:0.45rem 0.6rem;border-radius:8px;font-weight:600}
+.navbar-nav a:hover{background:linear-gradient(90deg, rgba(99,102,241,0.08), rgba(79,70,229,0.06));color:var(--accent-600)}
+
+/* HERO / PAGE TITLE */
+.page-title{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.page-title h1{font-size:1.75rem;color:var(--bg-900);font-weight:700}
+.page-sub{color:var(--muted);font-size:0.95rem}
+
+/* CARDS */
+.card{
+  background:var(--surface);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);
+  padding:1.25rem;
+  border:1px solid rgba(15,23,36,0.04);
+}
+.card.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card .card-title{font-weight:700;margin-bottom:0.5rem}
+
+/* equipment / listing cards */
+.equipment-card{
+  display:flex;flex-direction:column;gap:0.75rem;background:linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius:12px;padding:1rem;border:1px solid rgba(99,102,241,0.06)
+}
+.equipment-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(99,102,241,0.08)}
+.equipment-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.equipment-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.equipment-meta .price{font-weight:800;color:var(--accent-600)}
+
+/* utilities */
+.muted{color:var(--muted)}
+.text-center{text-align:center}
+.flex{display:flex}
+.gap-1{gap:1rem}
+
+/* forms */
+.form-group{margin-bottom:1rem}
+.form-label{display:block;margin-bottom:0.5rem;font-weight:600;color:var(--bg-900)}
+.form-control{width:100%;padding:0.65rem;border-radius:8px;border:1px solid rgba(15,23,36,0.06);background:#fff}
+.form-control:focus{outline:none;box-shadow:0 8px 24px rgba(79,70,229,0.06);border-color:var(--accent-500)}
+textarea.form-control{min-height:110px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.6rem 1rem;border-radius:10px;border:none;font-weight:700;cursor:pointer}
+.btn i{font-size:0.95rem}
+.btn-primary{background:linear-gradient(90deg,var(--accent-500),var(--accent-600));color:#fff;box-shadow:0 10px 24px rgba(79,70,229,0.12)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-outline{background:transparent;border:1px solid rgba(15,23,36,0.06);color:var(--bg-900)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-danger{background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff}
+.btn-sm{padding:0.4rem 0.6rem;font-size:0.85rem}
+.btn-block{display:block;width:100%}
+
+/* badges */
+.badge{display:inline-block;padding:0.25rem 0.6rem;border-radius:999px;font-weight:700;font-size:0.75rem}
+.badge-owner{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#78350f}
+.badge-available{background:linear-gradient(90deg,#bbf7d0,#34d399);color:#064e3b}
+.badge-unavailable{background:linear-gradient(90deg,#fecaca,#f87171);color:#7f1d1d}
+
+/* tables */
+.table{width:100%;border-collapse:separate;border-spacing:0;border-radius:8px;overflow:hidden}
+.table th{background:linear-gradient(90deg,var(--accent-500),var(--accent-600));color:#fff;padding:0.85rem;text-align:left;font-weight:700}
+.table td{padding:0.75rem;background:#fff;border-bottom:1px solid rgba(15,23,36,0.04)}
+.table tr:hover td{background:linear-gradient(90deg,rgba(99,102,241,0.02),rgba(79,70,229,0.01))}
+
+/* booking cards */
+.booking-card{background:linear-gradient(90deg,#fff,#f8fafc);border-radius:12px;padding:1rem;border:1px solid rgba(15,23,36,0.04)}
+.booking-meta{display:flex;justify-content:space-between;align-items:center;gap:0.5rem}
+
+/* my bookings specifics: owner view */
+.booking-card .booked-by{font-weight:700;color:var(--accent-600)}
+
+/* alerts */
+.alert{padding:0.85rem;border-radius:8px}
+.alert-success{background:linear-gradient(90deg,#ecfccb,#bbf7d0);border:1px solid rgba(16,185,129,0.12)}
+.alert-error{background:linear-gradient(90deg,#fee2e2,#fecaca);border:1px solid rgba(239,68,68,0.12)}
+
+/* responsive */
+@media (max-width:900px){
+  .container{padding:0.8rem;margin:1rem}
+  .equipment-card img{height:140px}
+  .navbar .container{flex-direction:column;align-items:flex-start}
+  .navbar-nav{width:100%;justify-content:flex-start;flex-wrap:wrap}
+}
+
+/* small utility spacing */
+.mt-1{margin-top:0.5rem}.mt-2{margin-top:1rem}.mb-1{margin-bottom:0.5rem}
+
+/* subtle animations */
+.fade-in{animation:fadeIn 420ms ease-out both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* accessibility helpers */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* footer */
+.footer{font-size:0.9rem;color:var(--muted);text-align:center;padding:2rem 0}
+
+/* end stylesheet */

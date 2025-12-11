@@ -1,0 +1,148 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2025-10-30T12:36:44.984+05:30  INFO 8088 --- [           main] com.agro.AgroRentalSystemApplication     : Starting AgroRentalSystemApplication v0.0.1-SNAPSHOT using Java 24.0.1 with PID 8088 (C:\Users\srira\Desktop\rent\agro-rental-system\target\agro-rental-system-0.0.1-SNAPSHOT.jar started by srira in C:\Users\srira\Desktop\rent\agro-rental-system)
+2025-10-30T12:36:44.993+05:30  INFO 8088 --- [           main] com.agro.AgroRentalSystemApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-10-30T12:36:46.201+05:30  INFO 8088 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-30T12:36:46.314+05:30  INFO 8088 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 90 ms. Found 6 JPA repository interfaces.
+2025-10-30T12:36:47.154+05:30  INFO 8088 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-10-30T12:36:47.173+05:30  INFO 8088 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-30T12:36:47.174+05:30  INFO 8088 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2025-10-30T12:36:47.237+05:30  INFO 8088 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-30T12:36:47.239+05:30  INFO 8088 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2130 ms
+2025-10-30T12:36:47.457+05:30  INFO 8088 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-30T12:36:47.557+05:30  INFO 8088 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.3.1.Final
+2025-10-30T12:36:47.608+05:30  INFO 8088 --- [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-10-30T12:36:47.975+05:30  INFO 8088 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-10-30T12:36:48.021+05:30  INFO 8088 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-30T12:36:48.491+05:30  INFO 8088 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@68e24e7
+2025-10-30T12:36:48.500+05:30  INFO 8088 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-30T12:36:49.741+05:30  INFO 8088 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-10-30T12:36:49.859+05:30  INFO 8088 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-30T12:36:50.400+05:30  INFO 8088 --- [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-10-30T12:36:51.096+05:30  WARN 8088 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-30T12:36:51.548+05:30  INFO 8088 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@181a6784, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@a589070, org.springframework.security.web.context.SecurityContextHolderFilter@30fba306, org.springframework.security.web.header.HeaderWriterFilter@1d0590bc, org.springframework.web.filter.CorsFilter@747216b6, org.springframework.security.web.csrf.CsrfFilter@27115d45, org.springframework.security.web.authentication.logout.LogoutFilter@421c4c3e, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@f4e235e, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@16576a6, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@70b037ac, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7ee6d5fd, org.springframework.security.web.access.ExceptionTranslationFilter@29e8c09c, org.springframework.security.web.access.intercept.AuthorizationFilter@23b62cc3]
+2025-10-30T12:36:51.890+05:30  INFO 8088 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2025-10-30T12:36:51.921+05:30  INFO 8088 --- [           main] com.agro.AgroRentalSystemApplication     : Started AgroRentalSystemApplication in 7.558 seconds (process running for 8.286)
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+2025-10-30T12:36:52.342+05:30  INFO 8088 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-30T12:36:52.354+05:30  INFO 8088 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-30T12:36:52.356+05:30  INFO 8088 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-10-30T12:36:52.379+05:30  WARN 8088 --- [nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector     : Cache miss for REQUEST dispatch to '/' (previous null). Performing CorsConfiguration lookup. This is logged once only at WARN level, and every time at TRACE.
+2025-10-30T12:36:52.389+05:30  WARN 8088 --- [nio-8080-exec-1] o.s.w.s.h.HandlerMappingIntrospector     : Cache miss for REQUEST dispatch to '/' (previous null). Performing MatchableHandlerMapping lookup. This is logged once only at WARN level, and every time at TRACE.
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.owner_id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 join equipment e1_0 on e1_0.id=b1_0.equipment_id where e1_0.owner_id=?
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0 left join bookings b1_0 on b1_0.id=p1_0.booking_id left join equipment e1_0 on e1_0.id=b1_0.equipment_id where e1_0.owner_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.owner_id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 join equipment e1_0 on e1_0.id=b1_0.equipment_id where e1_0.owner_id=?
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0 left join bookings b1_0 on b1_0.id=p1_0.booking_id left join equipment e1_0 on e1_0.id=b1_0.equipment_id where e1_0.owner_id=?
+2025-10-30T14:00:28.127+05:30  WARN 8088 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=52m39s12ms800µs800ns).
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0
+2025-10-30T14:25:45.063+05:30  WARN 8088 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m46s612ms143µs).
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.equipment_id,f1_0.rating,f1_0.user_id from feedbacks f1_0 where f1_0.equipment_id=?
+Hibernate: select mr1_0.id,mr1_0.date,mr1_0.details,mr1_0.equipment_id from maintenance_records mr1_0 where mr1_0.equipment_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+2025-10-30T15:10:29.960+05:30  WARN 8088 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m14s565ms500µs100ns).
+2025-10-30T15:27:09.309+05:30  WARN 8088 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m9s288ms853µs400ns).
+2025-10-30T15:38:51.390+05:30  WARN 8088 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m11s941ms678µs400ns).
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: insert into equipment (available,image_url,name,owner_id,rent_price,type) values (?,?,?,?,?,?)
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0
+Hibernate: select p1_0.id,p1_0.amount,p1_0.booking_id,p1_0.date,p1_0.payment_method,p1_0.status from payments p1_0
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type,b1_0.start_date,b1_0.status,b1_0.total_amount,u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from bookings b1_0 left join equipment e1_0 on e1_0.id=b1_0.equipment_id left join users o1_0 on o1_0.id=e1_0.owner_id left join users u1_0 on u1_0.id=b1_0.user_id where b1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select f1_0.id,f1_0.comment,f1_0.equipment_id,f1_0.rating,f1_0.user_id from feedbacks f1_0 where f1_0.equipment_id=?
+Hibernate: select mr1_0.id,mr1_0.date,mr1_0.details,mr1_0.equipment_id from maintenance_records mr1_0 where mr1_0.equipment_id=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type from equipment e1_0 left join users o1_0 on o1_0.id=e1_0.owner_id where e1_0.id=?
+Hibernate: insert into bookings (end_date,equipment_id,start_date,status,total_amount,user_id) values (?,?,?,?,?,?)
+Hibernate: select b1_0.id,b1_0.end_date,e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type,b1_0.start_date,b1_0.status,b1_0.total_amount,u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from bookings b1_0 left join equipment e1_0 on e1_0.id=b1_0.equipment_id left join users o1_0 on o1_0.id=e1_0.owner_id left join users u1_0 on u1_0.id=b1_0.user_id where b1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type,b1_0.start_date,b1_0.status,b1_0.total_amount,u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from bookings b1_0 left join equipment e1_0 on e1_0.id=b1_0.equipment_id left join users o1_0 on o1_0.id=e1_0.owner_id left join users u1_0 on u1_0.id=b1_0.user_id where b1_0.id=?
+Hibernate: insert into payments (amount,booking_id,date,payment_method,status) values (?,?,?,?,?)
+Hibernate: update bookings set end_date=?,equipment_id=?,start_date=?,status=?,total_amount=?,user_id=? where id=?
+Hibernate: select b1_0.id,b1_0.end_date,e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,o1_0.id,o1_0.email,o1_0.name,o1_0.password,o1_0.role,e1_0.rent_price,e1_0.type,b1_0.start_date,b1_0.status,b1_0.total_amount,u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from bookings b1_0 left join equipment e1_0 on e1_0.id=b1_0.equipment_id left join users o1_0 on o1_0.id=e1_0.owner_id left join users u1_0 on u1_0.id=b1_0.user_id where b1_0.id=?
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+Hibernate: select e1_0.id,e1_0.available,e1_0.image_url,e1_0.name,e1_0.owner_id,e1_0.rent_price,e1_0.type from equipment e1_0 where e1_0.available
+Hibernate: select u1_0.id,u1_0.email,u1_0.name,u1_0.password,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: select b1_0.id,b1_0.end_date,b1_0.equipment_id,b1_0.start_date,b1_0.status,b1_0.total_amount,b1_0.user_id from bookings b1_0 where b1_0.user_id=?
